@@ -2,6 +2,10 @@
 
 I packaged this standalone demo for my Helmholtz AI application using work from my earlier Jugend forscht project. The question here is how to estimate the pitch of a saxophone note and the balance of its harmonics.
 
+![Measured saxophone spectrum up to 1,500 Hz with the first ten harmonic peaks marked. The fourth peak is the strongest.](harmonics.svg)
+
+The fundamental sets the pitch at **140.52 Hz**. The strongest peak is the fourth harmonic at **561.02 Hz**. The plot shows the first 10 of the 71 peaks detected across the full analysis range.
+
 ## What comes from the project
 
 I adapted the analysis function (`analyze_single_file` in `analyze.py`) from my batch script. For this demo I added a command-line wrapper that loads one fixed input, checks for a fundamental and prints three results.
