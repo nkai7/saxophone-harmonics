@@ -37,9 +37,22 @@ Amplitude-weighted centroid: 915.03 Hz
 
 The centroid is the weighted mean frequency of the 71 detected peaks. A peak with twice the amplitude gets twice the weight. The plot shows the first ten peaks for readability.
 
+You can also check which harmonic is strongest. Each peak stores its harmonic number as a zero-based index, so the fundamental has `n = 0`.
+
+```python
+from analyze import analyze_single_file
+
+peaks, _ = analyze_single_file("spectrum.csv", f0_start=140.62, min_amplitude=0.2)
+if peaks:
+    strongest = max(peaks, key=lambda peak: peak["amp_raw"])
+    print(f"Harmonic {strongest['n'] + 1} at {strongest['f_hz']:.2f} Hz")
+```
+
+To try your own spectrum, use a CSV with `Frequency` (Hz) and `Amplitude` columns in ascending, evenly spaced frequency bins. Adjust `f0_start` and `min_amplitude` for your note.
+
 ## Scope and validation
 
-[`spectrum.csv`](spectrum.csv) contains the measured frequencies and amplitudes of a single saxophone note. [The analyzer](analyze.py) starts with this precomputed spectrum. It assumes evenly spaced bins and an approximate starting pitch. The search window, threshold and 14 kHz search limit are specific to this example. The decimal places show the fitted values. They do not establish measurement accuracy.
+[`spectrum.csv`](spectrum.csv) contains the measured frequencies and amplitudes of a single saxophone note. [The analyzer](analyze.py) uses a 15 Hz search radius, a 0.2 amplitude threshold and a 14 kHz search limit for this note. The decimal places show the fitted values. They do not establish measurement accuracy.
 
 Run the [tests](tests/test_analyze.py) with
 
